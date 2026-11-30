@@ -1,0 +1,30 @@
+meta {
+  name: Ana com contrato ativo se candidata
+  type: http
+  seq: 13
+}
+
+post {
+  url: http://localhost:8080/candidaturas
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 6
+}
+
+body:json {
+  {
+    "vagaId": 3
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.message: contains RN01
+}
+
+docs {
+  MR4 / RN01: quem tem contrato ativo nao se candidata.
+}

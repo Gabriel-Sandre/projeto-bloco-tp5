@@ -1,0 +1,29 @@
+meta {
+  name: Candidatura repetida
+  type: http
+  seq: 12
+}
+
+post {
+  url: http://localhost:8080/candidaturas
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 8
+}
+
+body:json {
+  {
+    "vagaId": 3
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  UC03 fluxo 7a.
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Pedir a confirmacao do vinculo
+  type: http
+  seq: 22
+}
+
+post {
+  url: http://localhost:8080/candidaturas/3/vinculo
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 1
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 200
+  res.body.statusVinculo: eq PENDENTE
+}
+
+docs {
+  UC06 passos 1 e 2.
+}

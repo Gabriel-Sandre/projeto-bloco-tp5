@@ -1,0 +1,19 @@
+meta {
+  name: Vagas abertas
+  type: http
+  seq: 6
+}
+
+get {
+  url: http://localhost:8080/vagas/abertas
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  UC03 passo 2.
+}

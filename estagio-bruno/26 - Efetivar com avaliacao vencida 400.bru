@@ -1,0 +1,30 @@
+meta {
+  name: Efetivar com avaliacao vencida
+  type: http
+  seq: 26
+}
+
+post {
+  url: http://localhost:8080/contratos/1/efetivacao
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 1
+}
+
+body:json {
+  {
+    "motivo": "Efetivacao"
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.message: contains RN04
+}
+
+docs {
+  UC11 fluxo 4c - MR5: a RN04 tambem vale para a efetivacao.
+}

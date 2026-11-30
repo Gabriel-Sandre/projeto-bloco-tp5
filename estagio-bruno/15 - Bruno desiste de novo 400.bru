@@ -1,0 +1,27 @@
+meta {
+  name: Bruno desiste de novo
+  type: http
+  seq: 15
+}
+
+post {
+  url: http://localhost:8080/candidaturas/2/desistir
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 7
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  UC19 fluxo 3a.
+}

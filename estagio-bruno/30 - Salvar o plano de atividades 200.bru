@@ -1,0 +1,36 @@
+meta {
+  name: Salvar o plano de atividades
+  type: http
+  seq: 30
+}
+
+put {
+  url: http://localhost:8080/contratos/1/plano
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 2
+}
+
+body:json {
+  {
+    "atividades": [
+      {
+        "descricao": "Testes automatizados da API",
+        "objetivo": "Cobrir os endpoints",
+        "inicio": "2027-01-04",
+        "fim": "2027-02-26"
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  UC08.
+}

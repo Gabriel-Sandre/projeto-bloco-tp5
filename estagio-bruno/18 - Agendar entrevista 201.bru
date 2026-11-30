@@ -1,0 +1,32 @@
+meta {
+  name: Agendar entrevista
+  type: http
+  seq: 18
+}
+
+post {
+  url: http://localhost:8080/entrevistas
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 2
+}
+
+body:json {
+  {
+    "candidaturaId": 3,
+    "dataHora": "2027-01-10T10:00:00",
+    "formato": "ONLINE",
+    "local": "https://meet.exemplo/abc"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+docs {
+  UC05.
+}

@@ -1,0 +1,30 @@
+meta {
+  name: Devolver vaga 2
+  type: http
+  seq: 10
+}
+
+post {
+  url: http://localhost:8080/vagas/2/devolver
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 1
+}
+
+body:json {
+  {
+    "motivo": "Detalhar o horario"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq DEVOLVIDA
+}
+
+docs {
+  UC02 fluxo 4a.
+}

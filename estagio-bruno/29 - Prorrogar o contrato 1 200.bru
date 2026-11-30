@@ -1,0 +1,31 @@
+meta {
+  name: Prorrogar o contrato 1
+  type: http
+  seq: 29
+}
+
+post {
+  url: http://localhost:8080/contratos/1/prorrogacao
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 1
+}
+
+body:json {
+  {
+    "novaDataTermino": "2027-12-01",
+    "motivo": "Bom desempenho"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq PRORROGADO
+}
+
+docs {
+  UC11: com a avaliacao em dia, a prorrogacao e liberada.
+}

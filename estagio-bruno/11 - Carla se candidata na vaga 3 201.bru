@@ -1,0 +1,30 @@
+meta {
+  name: Carla se candidata na vaga 3
+  type: http
+  seq: 11
+}
+
+post {
+  url: http://localhost:8080/candidaturas
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 8
+}
+
+body:json {
+  {
+    "vagaId": 3
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq INSCRITO
+}
+
+docs {
+  UC03: candidatura 3.
+}

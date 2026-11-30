@@ -1,0 +1,27 @@
+meta {
+  name: Login com senha errada
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "marina@empresa.com",
+    "senha": "errada"
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.message: eq Email ou senha inválidos
+}
+
+docs {
+  UC14 fluxo 2a.
+}

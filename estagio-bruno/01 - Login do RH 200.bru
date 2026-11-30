@@ -1,0 +1,27 @@
+meta {
+  name: Login do RH
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "marina@empresa.com",
+    "senha": "rh123"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.perfil: eq RH
+}
+
+docs {
+  UC14 - login devolve o usuario (sem a senha).
+}

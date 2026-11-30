@@ -1,0 +1,27 @@
+meta {
+  name: Verificar prazos
+  type: http
+  seq: 31
+}
+
+post {
+  url: http://localhost:8080/notificacoes/verificar-prazos
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 1
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  UC10.
+}

@@ -1,0 +1,34 @@
+meta {
+  name: Solicitar vaga
+  type: http
+  seq: 8
+}
+
+post {
+  url: http://localhost:8080/vagas
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 2
+}
+
+body:json {
+  {
+    "area": "Tecnologia",
+    "atividades": "Apoio ao time de dados",
+    "cargaHoraria": 30,
+    "quantidade": 1,
+    "requisitos": "Sistemas de Informacao"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq AGUARDANDO_REVISAO
+}
+
+docs {
+  UC01: gestor Carlos (2) solicita a vaga 3.
+}

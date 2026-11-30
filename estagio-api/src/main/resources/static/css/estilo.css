@@ -1,0 +1,214 @@
+/* Visual de painel administrativo: menu lateral fixo, fundo cinza-claro e azul como cor principal */
+:root {
+    --azul: #1d4ed8;
+    --azul-claro: #e8efff;
+    --fundo: #f4f6fb;
+    --borda: #e3e7ef;
+    --largura-menu: 240px;
+}
+
+body {
+    background: var(--fundo);
+    color: #1f2937;
+}
+
+/* ---------- login ---------- */
+.tela-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(160deg, #e8efff 0%, var(--fundo) 60%);
+}
+
+.cartao-login {
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+}
+
+.logo-grande {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto;
+    border-radius: 14px;
+    background: var(--azul);
+    color: #fff;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- menu lateral ---------- */
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--largura-menu);
+    background: #fff;
+    border-right: 1px solid var(--borda);
+    padding: 16px 12px;
+    overflow-y: auto;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: var(--azul);
+    padding: 6px 10px 18px;
+    border-bottom: 1px solid var(--borda);
+    margin-bottom: 12px;
+}
+
+.marca i {
+    font-size: 22px;
+}
+
+.menu-lateral .nav-link {
+    color: #374151;
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.menu-lateral .nav-link:hover {
+    background: var(--fundo);
+}
+
+.menu-lateral .nav-link.active {
+    background: var(--azul-claro);
+    color: var(--azul);
+    font-weight: 600;
+}
+
+/* ---------- area principal ---------- */
+.area-principal {
+    margin-left: var(--largura-menu);
+    min-height: 100vh;
+}
+
+.topo {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #fff;
+    border-bottom: 1px solid var(--borda);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.conteudo {
+    padding: 24px 28px 48px;
+}
+
+/* ---------- cards e tabelas ---------- */
+.card {
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+}
+
+.card-titulo {
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.cartao-numero .icone {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--azul-claro);
+    color: var(--azul);
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cartao-numero .valor {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.cartao-numero .rotulo {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: #f8fafc;
+    color: #4b5563;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    font-weight: 600;
+    border-bottom: 1px solid var(--borda);
+    white-space: nowrap;
+}
+
+.btn {
+    border-radius: 10px;
+}
+
+.btn-sm {
+    border-radius: 8px;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.vazio {
+    text-align: center;
+    color: #6b7280;
+    padding: 32px 16px;
+}
+
+.vazio i {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.lista-avisos .item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.lista-avisos .item:last-child {
+    border-bottom: none;
+}
+
+.lista-avisos .item i {
+    color: var(--azul);
+}
+
+.cartao-vaga {
+    height: 100%;
+}
+
+.texto-pequeno {
+    font-size: 13px;
+    color: #6b7280;
+}

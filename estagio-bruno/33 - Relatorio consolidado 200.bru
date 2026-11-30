@@ -1,0 +1,23 @@
+meta {
+  name: Relatorio consolidado
+  type: http
+  seq: 33
+}
+
+get {
+  url: http://localhost:8080/relatorios/consolidado
+  body: none
+  auth: none
+}
+
+headers {
+  X-Usuario: 1
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  UC13.
+}

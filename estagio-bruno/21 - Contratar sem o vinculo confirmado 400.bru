@@ -1,0 +1,32 @@
+meta {
+  name: Contratar sem o vinculo confirmado
+  type: http
+  seq: 21
+}
+
+post {
+  url: http://localhost:8080/contratos
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 1
+}
+
+body:json {
+  {
+    "candidaturaId": 3,
+    "dataInicio": "2027-01-04",
+    "dataTermino": "2027-06-30"
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.message: contains RN03
+}
+
+docs {
+  RN03 / UC07 fluxo 4a.
+}

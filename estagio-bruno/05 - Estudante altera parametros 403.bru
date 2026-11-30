@@ -1,0 +1,32 @@
+meta {
+  name: Estudante altera parametros
+  type: http
+  seq: 5
+}
+
+put {
+  url: http://localhost:8080/parametros
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 6
+}
+
+body:json {
+  {
+    "duracaoMaximaMeses": 24,
+    "periodicidadeAvaliacaoDias": 90,
+    "antecedenciaAvisoDias": 15,
+    "cargaHorariaMaxima": 30
+  }
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  UC14: o perfil ESTUDANTE nao pode alterar os parametros.
+}

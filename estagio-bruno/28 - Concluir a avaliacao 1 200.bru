@@ -1,0 +1,31 @@
+meta {
+  name: Concluir a avaliacao 1
+  type: http
+  seq: 28
+}
+
+post {
+  url: http://localhost:8080/avaliacoes/1/conclusao
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 2
+}
+
+body:json {
+  {
+    "nota": 8.5,
+    "comentarios": "Boa evolucao"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.atrasada: eq true
+}
+
+docs {
+  UC09 fluxo 4a: aceita, mas marca como atrasada.
+}

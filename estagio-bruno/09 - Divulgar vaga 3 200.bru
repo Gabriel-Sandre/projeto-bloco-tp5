@@ -1,0 +1,30 @@
+meta {
+  name: Divulgar vaga 3
+  type: http
+  seq: 9
+}
+
+post {
+  url: http://localhost:8080/vagas/3/divulgar
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 1
+}
+
+body:json {
+  {
+    "fimInscricoes": "2027-06-30"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq DIVULGADA
+}
+
+docs {
+  UC02 passos 3 a 5.
+}

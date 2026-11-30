@@ -1,0 +1,30 @@
+meta {
+  name: Coordenadora confirma o vinculo
+  type: http
+  seq: 23
+}
+
+post {
+  url: http://localhost:8080/candidaturas/3/vinculo/resposta
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 5
+}
+
+body:json {
+  {
+    "confirmado": true
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.statusVinculo: eq CONFIRMADO
+}
+
+docs {
+  UC06 passos 3 a 5 (Helena, coordenadora da instituicao da Carla).
+}

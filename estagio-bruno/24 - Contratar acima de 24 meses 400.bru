@@ -1,0 +1,32 @@
+meta {
+  name: Contratar acima de 24 meses
+  type: http
+  seq: 24
+}
+
+post {
+  url: http://localhost:8080/contratos
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 1
+}
+
+body:json {
+  {
+    "candidaturaId": 3,
+    "dataInicio": "2027-01-04",
+    "dataTermino": "2030-01-01"
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.message: contains RN02
+}
+
+docs {
+  RN02 / UC07 fluxo 4b.
+}

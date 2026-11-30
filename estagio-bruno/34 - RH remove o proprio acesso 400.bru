@@ -1,0 +1,23 @@
+meta {
+  name: RH remove o proprio acesso
+  type: http
+  seq: 34
+}
+
+delete {
+  url: http://localhost:8080/usuarios/1
+  body: none
+  auth: none
+}
+
+headers {
+  X-Usuario: 1
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  UC14 fluxo 4a.
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Gestor aprova a etapa tecnica
+  type: http
+  seq: 17
+}
+
+post {
+  url: http://localhost:8080/candidaturas/3/resultado
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 2
+}
+
+body:json {
+  {
+    "aprovado": true,
+    "observacao": "Bom teste"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq EM_ENTREVISTA
+}
+
+docs {
+  UC04 passos 3 e 4.
+}

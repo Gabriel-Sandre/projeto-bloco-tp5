@@ -1,0 +1,28 @@
+meta {
+  name: Bruno desiste da candidatura 2
+  type: http
+  seq: 14
+}
+
+post {
+  url: http://localhost:8080/candidaturas/2/desistir
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 7
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq DESISTENTE
+}
+
+docs {
+  UC19.
+}

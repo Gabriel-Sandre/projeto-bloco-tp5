@@ -1,0 +1,20 @@
+meta {
+  name: Consultar parametros
+  type: http
+  seq: 4
+}
+
+get {
+  url: http://localhost:8080/parametros
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.duracaoMaximaMeses: eq 24
+}
+
+docs {
+  UC20 passo 2.
+}

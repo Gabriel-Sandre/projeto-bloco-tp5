@@ -1,0 +1,24 @@
+meta {
+  name: Meu estagio da Ana
+  type: http
+  seq: 32
+}
+
+get {
+  url: http://localhost:8080/meu-estagio
+  body: none
+  auth: none
+}
+
+headers {
+  X-Usuario: 6
+}
+
+assert {
+  res.status: eq 200
+  res.body.contrato.status: eq PRORROGADO
+}
+
+docs {
+  UC12.
+}

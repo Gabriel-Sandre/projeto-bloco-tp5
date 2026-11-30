@@ -1,0 +1,31 @@
+meta {
+  name: RH aprova a triagem
+  type: http
+  seq: 16
+}
+
+post {
+  url: http://localhost:8080/candidaturas/3/resultado
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 1
+}
+
+body:json {
+  {
+    "aprovado": true,
+    "observacao": "Perfil aderente"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq EM_TRIAGEM
+}
+
+docs {
+  UC04 passos 3 e 4.
+}

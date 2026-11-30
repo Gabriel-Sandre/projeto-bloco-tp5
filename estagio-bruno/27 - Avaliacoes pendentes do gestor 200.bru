@@ -1,0 +1,23 @@
+meta {
+  name: Avaliacoes pendentes do gestor
+  type: http
+  seq: 27
+}
+
+get {
+  url: http://localhost:8080/avaliacoes/pendentes
+  body: none
+  auth: none
+}
+
+headers {
+  X-Usuario: 2
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  UC09 passo 1.
+}

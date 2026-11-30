@@ -1,0 +1,28 @@
+meta {
+  name: Selecionar a Carla
+  type: http
+  seq: 20
+}
+
+post {
+  url: http://localhost:8080/candidaturas/3/selecionar
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 2
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq SELECIONADO
+}
+
+docs {
+  UC04 passo 5.
+}

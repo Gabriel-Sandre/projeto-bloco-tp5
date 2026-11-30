@@ -1,0 +1,33 @@
+meta {
+  name: Entrevista com choque de horario
+  type: http
+  seq: 19
+}
+
+post {
+  url: http://localhost:8080/entrevistas
+  body: json
+  auth: none
+}
+
+headers {
+  X-Usuario: 2
+}
+
+body:json {
+  {
+    "candidaturaId": 3,
+    "dataHora": "2027-01-10T10:30:00",
+    "formato": "PRESENCIAL",
+    "local": "Sala 3"
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.message: contains Conflito
+}
+
+docs {
+  UC05 fluxo 4a.
+}

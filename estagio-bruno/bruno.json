@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "TP5 - Gestao de Estagios",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

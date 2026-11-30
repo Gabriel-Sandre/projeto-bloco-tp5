@@ -1,0 +1,19 @@
+meta {
+  name: Listar usuarios sem login
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://localhost:8080/usuarios
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Sem o header X-Usuario: 401.
+}
