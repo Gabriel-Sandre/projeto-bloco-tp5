@@ -7,6 +7,9 @@ São dois projetos Java:
 * `estagio-api`: o back-end (API REST com Spring Boot). Tem as regras de negócio e grava tudo em CSV.
 * `estagio-cli`: o programa de console. Só lê o teclado, chama a API e mostra a resposta.
 
+Documentos: a pasta `docs` tem os PDFs dos TP1 a TP4, corrigidos e atualizados para o sistema
+implementado (também estão anexados ao PDF da entrega do TP5).
+
 Extras: `estagio-bruno` (testes da API no Bruno) e uma tela web simples que abre em
 `http://localhost:8080` quando a API está rodando.
 
